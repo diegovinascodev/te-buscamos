@@ -26,6 +26,10 @@ interface Grammar {
 }
 const feetOf = (cm: number): [number, number] => { const inches = Math.round(cm / 2.54); return [Math.floor(inches / 12), inches % 12]; };
 
+/** Places picked from the map come without an article: "Zócalo" has to read "cerca del Zócalo". */
+const HE = /^(aeropuerto|barrio|cementerio|centro|colegio|coliseo|edificio|estadio|hospital|hotel|instituto|jardín|lago|malecón|mercado|monumento|museo|palacio|parque|paseo|polideportivo|puente|puerto|río|santuario|sector|teatro|templo|zócalo|zoológico)(?=\s|$)/i;
+const SHE = /^(alameda|avenida|biblioteca|calle|carrera|catedral|clínica|escuela|estación|fuente|glorieta|iglesia|laguna|playa|plaza|plazoleta|terminal|torre|universidad|vereda)(?=\s|$)/i;
+
 const ES: Grammar = {
   and: 'y', or: 'o',
   dyed: (label, form, tint) => (!tint ? label : typeof tint === 'string' ? `${label} ${COLORS[tint].forms[form]}` : `${label} ${tint.text.trim()}`.trim()),
@@ -34,7 +38,7 @@ const ES: Grammar = {
   worn: (clothes, items) => `Llevaba ${[clothes, items].filter(Boolean).join(', con ')}`,
   height: (cm, feet) => { const m = `${(cm / 100).toFixed(2).replace('.', ',')} m`, [ft, inch] = feetOf(cm); return feet ? `${ft} pies ${inch} ${inch === 1 ? 'pulgada' : 'pulgadas'} (${m})` : m; },
   age: (n) => `${n} ${n === 1 ? 'año' : 'años'}`,
-  near: (place) => `cerca de ${place}`.replace(/ de el /i, ' del '),
+  near: (place) => `cerca de ${HE.test(place) ? 'el ' : SHE.test(place) ? 'la ' : ''}${place}`.replace(/ de el /i, ' del '),
   seen: { ella: 'La vieron el', el: 'Lo vieron el', nombre: 'Última vez: el' },
   placed: /\ben (el|la|los|las|su|sus|un|una)\b/i,
   reach: (who, phone, written) => (written ? `escribe a ${who ? `${who}: ` : ''}${phone}` : who ? `a ${who}: ${phone}` : `al ${phone}`),

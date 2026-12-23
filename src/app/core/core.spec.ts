@@ -28,6 +28,11 @@ describe('words', () => {
       lastSeen: 'La vieron el martes 22 de diciembre a las 5:30\u00a0p.\u00a0m., cerca del Parque Santander, Neiva, Huila.', call: 'Si la viste, llama al 123', contacts: 'o a Andrea, su hija: 300 000 0000',
     });
   });
+  it('joins the place with the right article', () => {
+    const seen = (place: string) => flyerText(at({ place })).lastSeen.split(', ')[1];
+    expect(['Zócalo', 'Parque Central Santander', 'el Parque Santander', 'Plaza de España', 'la estación', 'Centroabastos', 'Shibuya'].map(seen))
+      .toEqual(['cerca del Zócalo', 'cerca del Parque Central Santander', 'cerca del Parque Santander', 'cerca de la Plaza de España', 'cerca de la estación', 'cerca de Centroabastos', 'cerca de Shibuya']);
+  });
   it('agrees colors with each garment, and keeps the words of the family', () => {
     expect(clothes(at({ top: wear('dress', 'red') }))).toBe('vestido rojo y sandalias cafés');
     expect(clothes(at({ top: wear('shirt', { hex: '#112233', text: 'a rayas azules' }), bottom: wear('other', 'olive', 'overol'), shoes: wear('boots') }))).toBe('camisa a rayas azules, overol de color verde militar y botas');
