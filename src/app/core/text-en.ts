@@ -1,0 +1,100 @@
+import type { Text } from './lang';
+
+export const en: Text = {
+  other: 'Other',
+  urgent: { before: 'First call ', police: 'the police', to: '', after: ' and report it. ', wait: 'Do not wait.', wait72: 'You do not have to wait 72 hours.' },
+  bar: { found: 'Found?', swap: 'Español' },
+  screens: {
+    name: 'Name and country', body: 'Age and height', photo: 'Photo', skin: 'Skin', hair: 'Hair', top: 'Top', bottom: 'Lower half', shoes: 'Shoes',
+    items: 'Belongings', marks: 'Marks', extra: 'Anything else', when: 'Day and time', where: 'Place', map: 'Map', contact: 'Contact', flyer: 'Flyer',
+  },
+  progress: 'Progress',
+  back: 'Back', next: 'Next', skip: 'Skip', toFlyer: 'Back to the flyer',
+
+  name: {
+    title: 'Who are you looking for?', intro: 'Make their flyer and share it. The questions are short, and you can skip the ones you cannot answer.',
+    label: 'Name', help: 'The name people call them by. No surname needed.', country: 'Country where they went missing', pickCountry: 'Choose the country',
+    voice: 'The flyer should say', voices: { ella: 'Her', el: 'Him', nombre: 'Just the name' },
+    private: 'Nothing is saved.', privateMore: 'The photo and the answers stay on this phone or computer, and they are gone when you close the page. Only the map uses the internet, to find the place.',
+    example: 'See a finished example',
+  },
+  body: {
+    title: 'How old and how tall are they?', age: 'Age', height: 'Height in centimeters', feet: 'Height, feet', inches: 'And inches', help: 'If you do not know the height, leave it empty.',
+    minor: 'The authorities make the flyer of a child', minorCall: 'Call ', minorCo: ' or the ICBF line ', minorCoMore: '',
+    minorMore: ' now and ask them to issue the official alert. It is free. Once it is out, share that one.',
+  },
+  photo: {
+    title: 'Do you have a photo?', titleDone: 'Adjust the photo', intro: 'Recent, facing the camera and with no filters. If you have none, skip it: the flyer shows a drawing of what they were wearing.',
+    private: 'The photo is not uploaded anywhere.', privateMore: 'You edit it right here, and the location saved by the camera is removed.',
+    pick: 'Choose a photo', pickMore: 'You can also drag it or paste it here. The face should be clear.', wrong: 'That file could not be opened. Try a JPG or PNG photo.',
+    canvas: 'Photo. Move it with the arrow keys and zoom with plus and minus.', card: 'The photo you chose',
+    tools: 'Tool', move: 'Frame', smudge: 'Blur something', moveHint: 'Drag the photo to place it. Zoom with two fingers or the mouse wheel.',
+    smudgeHint: 'Swipe over other faces, plates or addresses. They are blurred on the flyer and cannot be recovered.',
+    zoom: 'Zoom', tilt: 'Straighten', light: 'Light', contrast: 'Contrast', size: 'Size',
+    improve: 'Fix the light', fine: 'The light is already fine.', turn: 'Rotate', undo: 'Undo', reset: 'Start over', change: 'Change photo',
+  },
+  skin: { title: 'What is their skin tone?', legend: 'Skin tone', tone: (i, n) => `Tone ${i} of ${n}, from light to dark`, help: 'It is only for the drawing. It is never written.' },
+  hair: { title: 'What is their hair like?', legend: 'Hair', example: 'braids down to the waist', color: 'black with red streaks' },
+  top: { title: 'What were they wearing on top?', legend: 'Top', example: 'wool turtleneck sweater' },
+  bottom: { title: 'And below?', legend: 'Lower half', example: 'overalls' },
+  shoes: { title: 'What shoes were they wearing?', legend: 'Shoes', example: 'slippers' },
+  wear: { tell: 'Say it in your own words', unsure: 'I am not sure, remove it' },
+  color: { title: 'Color', other: 'Another color', otherShort: 'other', example: 'blue and white stripes', draw: 'Color for the drawing', describe: 'Describe the color' },
+  items: { title: 'Did they have anything else?', legend: 'They also had', example: 'a shopping cart', color: (item) => `Color of the ${item}`, colorExample: 'black and red' },
+  marks: {
+    title: 'Do they have any marks?', intro: 'A tattoo, a scar or a mole people would notice. Tap that part of the drawing.', part: (n) => `Part of the body for mark ${n}`, mark: (n) => `Mark ${n}`,
+    remove: 'Remove', removeMark: (n) => `Remove mark ${n}`, example: 'Leaf tattoo', add: 'Add a mark', enough: 'Three marks are enough for a flyer that is easy to read.',
+  },
+  extra: { title: 'Is there anything else that helps?', intro: 'Whatever you want to add: a nickname, how they walk, a medicine they need.', label: 'Anything else', example: 'Goes by Rosita and walks slowly', left: (n) => `It goes on the flyer. ${n} characters left.` },
+  when: { title: (v) => `When ${{ ella: 'was she', el: 'was he', nombre: 'were they' }[v]} last seen?`, day: 'Day', hour: 'Time', pick: 'Choose the time', unsure: 'I do not know the exact time' },
+  where: {
+    title: 'Where was it?', town: 'City, town or village', townHelp: 'Choose the place from the list and the point appears on the map.',
+    place: 'Area or nearby place', placeExample: 'a park, a station, a neighborhood', placeHelp: 'Type and choose: the point moves there. A well-known place helps more than an address, and it does not reveal where they live.',
+    sources: 'The name of the place is looked up in OpenStreetMap. Cities: GeoNames and DANE.',
+  },
+  map: {
+    title: (v) => `Tap the map where ${{ ella: 'she was', el: 'he was', nombre: 'they were' }[v]} last seen`, titleDone: 'Is the point in the right place?', intro: 'Mark the nearest public place, not the home. The flyer shows the area where they could be.',
+    introDone: 'If not, tap the map to move it. Mark a public place, not the home.', radius: 'How far could they have gone?', remove: 'Remove the point', offline: 'The map needs internet. You can go on without it.',
+    zoomIn: 'Zoom in', zoomOut: 'Zoom out', point: 'Last place where the person was seen',
+  },
+  contact: {
+    title: 'Who can people call?', introCo: '123 is always on the flyer. Here you can add the family.', intro: 'The police are always on the flyer. Here you can add the family.',
+    police: 'Police number', policeHelp: 'Check that it works where they went missing. It is the biggest number on the flyer.', phone: 'Phone or WhatsApp', phoneExample: '310 000 0000', phoneAbroad: '+1 000 000 0000',
+    abroadHelp: 'With the country code, so people can call from anywhere.',
+    who: 'Who answers?', whoExample: 'Andrea, her daughter', wrong: 'The phone number has missing or extra digits. Please check it.', add: 'Add another contact',
+    scam: 'With your number out there, someone may call and lie to get money. Do not pay anything, and tell the ', scamCo: 'anti-extortion line, ', scamCoMore: '.', scamPolice: 'police.',
+  },
+  issues: {
+    name: 'The name is missing.', country: 'The country is missing.', age: 'The age is missing.', minor: 'They are under 18: the authorities make the flyer.', look: 'Add a photo or say what the person was wearing.',
+    hour: 'The time is missing. If you do not know it, choose a part of the day.', future: 'That time has not passed yet.', town: 'The city or town is missing.', police: 'The police number is missing.', phone: 'The phone number has missing or extra digits.',
+  },
+  finish: {
+    example: 'This is a finished flyer', exampleIntro: 'Rosalba does not exist. She is an example, so you can see the result.', mine: 'Make mine', almost: 'Almost there', ready: 'The flyer is ready', complete: 'Complete',
+    allowed: 'We have reported it, and the family agrees to publish this flyer.', change: 'Change something', showMap: 'Show the map', showDrawing: 'Show the drawing of the clothes',
+    swapHelp: 'Did they go missing where people speak Spanish? Tap “Español” at the top and the flyer changes language. What you typed stays the same.',
+    pink: 'Ask for the Alerta Rosa too. It is the free official alert for children, young people and women.', clear: 'Delete everything', clearYes: 'Yes, delete everything', no: 'No',
+    noMap: 'The map did not load, so the flyer has no map. Check your internet and tick “Show the map” again.',
+  },
+  found: {
+    title: 'Already found?', intro: 'Share this flyer where you posted the other one, so people stop searching. It does not say where or how they are.', name: 'Name', after: 'Afterwards',
+    tellCo: 'Tell 123 or the prosecutor (Fiscalía), so they close the search.', tell: 'Tell the police, so they close the search.', erase: 'Delete the first flyer from your accounts.',
+    line: 'has been found.', thanks: 'Thank you for sharing.', old: 'If you have the first flyer, please delete it.', slug: 'found',
+    caption: (name) => `${name} has been found. Thank you for sharing.\nPlease delete the first flyer.`,
+  },
+  share: {
+    share: 'Share', busy: 'Getting it ready…', save: 'Download image', copy: 'Copy image', text: 'Text to go with it', copyText: 'Copy text', textCopied: 'Text copied.',
+    saved: 'Image saved in your downloads.', saveFailed: 'The image could not be made. Try again.', shared: 'Done. If the app left the text out, copy it from here.', shareFailed: 'The share menu could not be opened. Download the image.',
+    again: 'The image is ready now. Tap the button again.', copied: 'Image copied. Paste it in WhatsApp Web, Facebook or X.', copyFailed: 'It could not be copied. Download the image.', textFailed: 'It could not be copied. Select the text and copy it by hand.',
+  },
+  formats: {
+    title: 'Flyer size', for: (use) => `For ${use}.`,
+    post: { label: 'Post', use: 'Instagram, Facebook, X and chats' }, story: { label: 'Story', use: 'WhatsApp status and Instagram stories' }, poster: { label: 'Poster', use: 'printing on letter paper' },
+  },
+  figure: 'Drawing of what the person was wearing',
+  flyer: {
+    ask: 'Have you seen', invented: 'Made-up person. Example flyer.', zone: 'May be in this area', credit: 'Names', alt: 'Flyer',
+    call: (v, n) => `${{ ella: 'If you see her', el: 'If you see him', nombre: 'If you know anything' }[v]}, call ${n || 'the police'}`,
+    quiet: (n) => `Do not post where they are. Tell only ${n || 'the police'}.`,
+    comments: 'Do not write in the comments where they are: call instead.', mark: (m) => `Mark: ${m}`,
+  },
+};

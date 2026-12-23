@@ -1,0 +1,150 @@
+@if (screen() === 'flyer') { <app-finish /> } @else {
+<form class="quiz" (submit)="$event.preventDefault(); draft.next()" novalidate autocomplete="off">
+  <div class="progress" role="progressbar" [attr.aria-label]="t().progress" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="percent()"><span [style.width.%]="percent()"></span></div>
+
+  @switch (scene()) {
+    @case ('photo') { <div class="scene tall"><app-photo-stage /></div> }
+    @case ('map') { <div class="scene" [class.tall]="screen() === 'map'" [class.mid]="screen() === 'where'"><app-zone-map [area]="land()?.box ?? null" [center]="draft.center()" [point]="person().point" [radius]="person().radius" (pick)="draft.mark($event)" /></div> }
+    @case ('figure') {
+      <div class="scene" [class.tappable]="screen() === 'marks'">
+        @if (draft.picture(); as picture) { <app-photo-card [picture]="picture" /> }
+        <app-figure-view [person]="person()" [question]="screen()" (tap)="screen() === 'marks' && addMark($event)" />
+      </div>
+    }
+  }
+
+  <div class="question" #question>
+    @switch (screen()) {
+      @case ('name') {
+        <h1 tabindex="-1">{{ t().name.title }}</h1>
+        <p class="intro">{{ t().name.intro }}</p>
+        <div class="field"><label for="name">{{ t().name.label }}</label><input id="name" maxlength="24" [value]="person().name" (input)="set({ name: text($event) })"><p class="help">{{ t().name.help }}</p></div>
+        <div class="field"><label for="country">{{ t().name.country }}</label>
+          <select id="country" (change)="draft.toCountry(text($event))">
+            @if (!person().country) { <option value="" selected>{{ t().name.pickCountry }}</option> }
+            @for (c of countries(); track c.code) {<option [value]="c.code" [selected]="c.code === person().country">{{ c.name }}</option>}
+          </select></div>
+        <app-choices [title]="t().name.voice" [options]="voices()" [value]="person().voice" (valueChange)="set({ voice: $event })" />
+        <p class="private"><strong>{{ t().name.private }}</strong> {{ t().name.privateMore }}</p>
+        <p class="aside"><button type="button" class="link" (click)="example()">{{ t().name.example }}</button></p>
+      }
+      @case ('body') {
+        <h1 tabindex="-1">{{ t().body.title }}</h1>
+        @if (draft.minor()) {
+          <div class="stop" role="alert"><h2>{{ t().body.minor }}</h2><p>{{ t().body.minorCall }}@if (person().police) {{{ t().urgent.to }}<a [href]="'tel:' + person().police">{{ person().police }}</a>} @else {{{ t().urgent.police }}}@if (inColombia()) {{{ t().body.minorCo }}<a href="tel:141">141</a>{{ t().body.minorCoMore }}}{{ t().body.minorMore }}</p></div>
+        }
+        <div class="pair">
+          <div class="field"><label for="age">{{ t().body.age }}</label><input id="age" type="number" min="0" max="110" inputmode="numeric" [value]="person().age" (input)="set({ age: number($event) })"></div>
+          @if (feet()) {
+            <div class="pair tight">
+              <div class="field"><label for="feet">{{ t().body.feet }}</label><input #ft id="feet" type="number" min="1" max="7" inputmode="numeric" placeholder="5" [value]="tall().ft" (change)="setFeet(number($event), tall().inch)"></div>
+              <div class="field"><label for="inches">{{ t().body.inches }}</label><input id="inches" type="number" min="0" max="11" inputmode="numeric" placeholder="4" [value]="tall().inch" (change)="setFeet(tall().ft, number($event))"></div>
+            </div>
+          } @else {
+            <div class="field"><label for="height">{{ t().body.height }}</label><input id="height" type="number" min="50" max="220" inputmode="numeric" placeholder="160" [value]="person().height" (input)="set({ height: number($event) })"></div>
+          }
+        </div>
+        <p class="help">{{ t().body.help }}</p>
+      }
+      @case ('photo') {
+        <h1 tabindex="-1">{{ draft.photo() ? t().photo.titleDone : t().photo.title }}</h1>
+        @if (draft.photo()) { <app-photo-controls /> }
+        @else { <p class="intro">{{ t().photo.intro }}</p> }
+        <p class="private"><strong>{{ t().photo.private }}</strong> {{ t().photo.privateMore }}</p>
+      }
+      @case ('skin') {
+        <h1 tabindex="-1">{{ t().skin.title }}</h1>
+        <fieldset class="dots big"><legend class="hidden">{{ t().skin.legend }}</legend><div>
+          @for (hex of skins; track hex) { <label><input type="radio" name="skin" [checked]="person().skin === $index" (change)="set({ skin: $index })"><span [style.--c]="hex"></span><i>{{ t().skin.tone($index + 1, skins.length) }}</i></label> }
+        </div></fieldset>
+        <p class="help">{{ t().skin.help }}</p>
+      }
+      @case ('hair') {
+        <h1 tabindex="-1">{{ t().hair.title }}</h1>
+        <app-wear-question [title]="t().hair.legend" field="other-hair" [from]="hairs" [colors]="hairColors" [example]="t().hair.example" [colorExample]="t().hair.color" [value]="person().hair" (valueChange)="set({ hair: $event })" />
+      }
+      @case ('top') {
+        <h1 tabindex="-1">{{ t().top.title }}</h1>
+        <app-wear-question [title]="t().top.legend" field="other-top" [from]="tops" [example]="t().top.example" [value]="person().top" (valueChange)="set({ top: $event })" />
+      }
+      @case ('bottom') {
+        <h1 tabindex="-1">{{ t().bottom.title }}</h1>
+        <app-wear-question [title]="t().bottom.legend" field="other-bottom" [from]="bottoms" [example]="t().bottom.example" [value]="person().bottom" (valueChange)="set({ bottom: $event })" />
+      }
+      @case ('shoes') {
+        <h1 tabindex="-1">{{ t().shoes.title }}</h1>
+        <app-wear-question [title]="t().shoes.legend" field="other-shoes" [from]="shoes" [example]="t().shoes.example" [value]="person().shoes" (valueChange)="set({ shoes: $event })" />
+      }
+      @case ('items') {
+        <h1 tabindex="-1">{{ t().items.title }}</h1>
+        <fieldset class="chips"><legend class="hidden">{{ t().items.legend }}</legend><div>
+          @for (i of items; track i.id) { <label><input type="checkbox" [checked]="person().items.includes(i.id)" (change)="toggleItem(i.id, checked($event))"><span>{{ capital(say(i.label)) }}</span></label> }
+        </div></fieldset>
+        <div class="field"><label for="other-item">{{ t().other }}</label><input id="other-item" maxlength="60" [placeholder]="t().items.example" [value]="person().itemOther" (input)="set({ itemOther: text($event) })"></div>
+        @if (dyeing(); as id) { <app-palette [title]="ofItem(id)" [from]="colors" [example]="t().items.colorExample" [value]="person().itemTints[id]" (valueChange)="set({ itemTints: tinted(id, $event) })" /> }
+      }
+      @case ('marks') {
+        <h1 tabindex="-1">{{ t().marks.title }}</h1>
+        <p class="intro">{{ t().marks.intro }}</p>
+        @for (m of person().marks; track $index) {
+          <div class="mark"><b>{{ $index + 1 }}</b>
+            <select [attr.aria-label]="t().marks.part($index + 1)" (change)="changeMark($index, { part: $any(text($event)) })">@for (p of parts; track p.id) {<option [value]="p.id" [selected]="p.id === m.part">{{ capital(say(p.label)) }}</option>}</select>
+            <button type="button" class="link" [attr.aria-label]="t().marks.removeMark($index + 1)" (click)="dropMark($index)">{{ t().marks.remove }}</button>
+            <input maxlength="50" [placeholder]="t().marks.example" [attr.aria-label]="t().marks.mark($index + 1)" [value]="m.text" (input)="changeMark($index, { text: text($event) })"></div>
+        }
+        @if (person().marks.length < maxMarks) { <button type="button" class="soft" (click)="addMark('armL')">{{ t().marks.add }}</button> }
+      }
+      @case ('extra') {
+        <h1 tabindex="-1">{{ t().extra.title }}</h1>
+        <p class="intro">{{ t().extra.intro }}</p>
+        <div class="field"><label for="extra">{{ t().extra.label }}</label><textarea id="extra" rows="3" maxlength="120" [placeholder]="t().extra.example" [value]="person().extra" (input)="set({ extra: text($event) })"></textarea><p class="help">{{ t().extra.left(120 - person().extra.length) }}</p></div>
+      }
+      @case ('when') {
+        <h1 tabindex="-1">{{ t().when.title(person().voice) }}</h1>
+        <div class="pair">
+          <div class="field"><label for="date">{{ t().when.day }}</label><input id="date" type="date" [max]="today" [value]="person().date" (change)="text($event) && set({ date: text($event) })"></div>
+          <div class="field"><label for="time">{{ t().when.hour }}</label>
+            <select id="time" (change)="set({ time: text($event) })">
+              <option value="" [selected]="person().time === ''">{{ t().when.pick }}</option>
+              <optgroup [label]="t().when.unsure">@for (p of periods; track p.value) {<option [value]="p.value" [selected]="p.value === person().time">{{ say(p.label) }}</option>}</optgroup>
+              @for (g of hours; track g.label.es) { <optgroup [label]="say(g.label)">@for (h of g.hours; track h) {<option [value]="h" [selected]="'' + h === person().time">{{ clock(h) }}</option>}</optgroup> }
+            </select></div>
+        </div>
+      }
+      @case ('where') {
+        <h1 tabindex="-1">{{ t().where.title }}</h1>
+        <app-town-field [value]="person().city" [country]="person().country" [towns]="land()?.towns ?? []" (city)="draft.toTown($event.text, $event.at)" />
+        <app-place-field [value]="person().place" [country]="person().country" [near]="draft.center()" (place)="draft.toPlace($event.text, $event.at)" />
+        <p class="help">{{ t().where.sources }}</p>
+      }
+      @case ('map') {
+        <h1 tabindex="-1">{{ person().point ? t().map.titleDone : t().map.title(person().voice) }}</h1>
+        @if (person().point) {
+          <p class="intro">{{ t().map.introDone }}</p>
+          <app-choices [title]="t().map.radius" [options]="reaches()" [value]="person().radius" (valueChange)="set({ radius: $event })" />
+          <button type="button" class="link" (click)="draft.mark(null)">{{ t().map.remove }}</button>
+        } @else { <p class="intro">{{ t().map.intro }}</p> }
+      }
+      @case ('contact') {
+        <h1 tabindex="-1">{{ t().contact.title }}</h1>
+        <p class="intro">{{ inColombia() ? t().contact.introCo : t().contact.intro }}</p>
+        @if (!inColombia()) { <div class="field"><label for="police">{{ t().contact.police }}</label><input id="police" maxlength="16" inputmode="tel" [value]="person().police" (input)="set({ police: text($event) })"><p class="help">{{ t().contact.policeHelp }}</p></div> }
+        @for (c of person().contacts; track $index) {
+          <div class="pair">
+            <div class="field"><label [for]="'phone' + $index">{{ t().contact.phone }}</label><input [id]="'phone' + $index" maxlength="40" inputmode="tel" [placeholder]="inColombia() ? t().contact.phoneExample : t().contact.phoneAbroad" [value]="c.phone" (input)="changeContact($index, { phone: text($event) }); typing.set(true)" (blur)="typing.set(false)"></div>
+            <div class="field"><label [for]="'who' + $index">{{ t().contact.who }}</label><input [id]="'who' + $index" maxlength="24" [placeholder]="t().contact.whoExample" [value]="c.who" (input)="changeContact($index, { who: text($event) })"></div>
+          </div>
+        }
+        @if (!typing() && wrongPhone()) { <p class="stop" role="alert">{{ t().contact.wrong }}</p> }
+        @if (person().contacts.length < 2) { <button type="button" class="link" (click)="addContact()">{{ t().contact.add }}</button> }
+        <p class="note">{{ t().contact.scam }}@if (inColombia()) {{{ t().contact.scamCo }}<a href="tel:165">165</a>{{ t().contact.scamCoMore }}} @else {{{ t().contact.scamPolice }}}</p>
+      }
+    }
+  </div>
+
+  <div class="foot">
+    @if (screen() !== 'name') { <button type="button" class="soft" (click)="draft.back()">{{ t().back }}</button> }
+    <button type="submit" class="strong" [disabled]="blocked()">{{ draft.fixing() ? t().toFlyer : answered() ? t().next : t().skip }}</button>
+  </div>
+</form>
+}
